@@ -27,6 +27,8 @@ import Settings from "../components/Settings.astro";
     const upwd = document.querySelector("#upper .width") as HTMLInputElement;
     const lowd = document.querySelector("#lower .width") as HTMLInputElement;
     const src = new Image();
+    const impact = getComputedStyle(document.body).fontFamily;
+    document.fonts.load(`16px ${impact}`).then(render);
 
     function render() {
         if (!src.width || !src.height) return;
@@ -47,7 +49,7 @@ import Settings from "../components/Settings.astro";
             lineWidth: number,
             y: number,
         ) {
-            ctx.font = fontSize + "px Impact";
+            ctx.font = `${fontSize}px ${impact}`;
             ctx.lineWidth = lineWidth;
             ctx.strokeText(s, src.width / 2, y);
             ctx.fillText(s, src.width / 2, y);
